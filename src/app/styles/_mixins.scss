@@ -1,0 +1,19 @@
+@mixin focus-ring {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+// Matches the `visually-hidden` class name emitted by
+// scripts/lib/markdown-renderer.mjs (hypothesis probability text, checklist
+// "done" status) — content present for assistive tech, not sighted users.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

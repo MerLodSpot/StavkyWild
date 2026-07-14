@@ -1,0 +1,74 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "file": "/images/panorama.jpg",
+    "width": 1536,
+    "height": 1152
+  },
+  "limestone-sample": {
+    "id": "limestone-sample",
+    "file": "/images/limestone-sample.jpg",
+    "width": 1152,
+    "height": 1536
+  },
+  "pit-outcrop": {
+    "id": "pit-outcrop",
+    "file": "/images/pit-outcrop.png",
+    "width": 1280,
+    "height": 960
+  },
+  "vegetation-1": {
+    "id": "vegetation-1",
+    "file": "/images/vegetation-1.jpg",
+    "width": 1152,
+    "height": 1536
+  },
+  "vegetation-2": {
+    "id": "vegetation-2",
+    "file": "/images/vegetation-2.jpg",
+    "width": 1152,
+    "height": 1536
+  },
+  "snail-shells": {
+    "id": "snail-shells",
+    "file": "/images/snail-shells.jpg",
+    "width": 1152,
+    "height": 1536
+  },
+  "litter-construction": {
+    "id": "litter-construction",
+    "file": "/images/litter-construction.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "litter-household": {
+    "id": "litter-household",
+    "file": "/images/litter-household.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "tires-in-pit": {
+    "id": "tires-in-pit",
+    "file": "/images/tires-in-pit.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "map-satellite": {
+    "id": "map-satellite",
+    "file": "/images/map-satellite.png",
+    "width": 2178,
+    "height": 1188
+  },
+  "map-boundaries": {
+    "id": "map-boundaries",
+    "file": "/images/map-boundaries.png",
+    "width": 1414,
+    "height": 844
+  },
+  "map-finds": {
+    "id": "map-finds",
+    "file": "/images/map-finds.png",
+    "width": 999,
+    "height": 844
+  }
+}
