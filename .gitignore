@@ -31,6 +31,20 @@ yarn-error.log
 
 # Generated content (scripts/build-content.mjs output)
 /src/app/core/content/generated
+/public/sitemap.xml
+/public/robots.txt
+
+# Firebase CLI (hosting deploy cache, emulator/debug logs)
+/.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+firestore-debug.log
+
+# Local secrets/config — not used yet, but never commit if added
+.env
+.env.local
+.env.*.local
 
 # Miscellaneous
 /.angular/cache

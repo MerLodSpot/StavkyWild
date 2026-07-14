@@ -15,7 +15,7 @@ afterEach(async () => {
   tmpRoots = [];
 });
 
-async function setup(filesByPath, { photos = DEFAULT_PHOTOS } = {}) {
+async function setup(filesByPath, { photos = DEFAULT_PHOTOS, siteUrl } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'content-pipeline-'));
   tmpRoots.push(root);
 
@@ -29,8 +29,17 @@ async function setup(filesByPath, { photos = DEFAULT_PHOTOS } = {}) {
   await writeFile(registryPath, JSON.stringify(photos), 'utf8');
 
   const outDir = path.join(root, 'generated');
-  const result = await buildAll({ contentDir: path.join(root, 'content'), outDir, registryPath });
-  return { result, outDir };
+  const publicDir = path.join(root, 'public');
+  const siteConfigPath = path.join(root, 'site.json');
+
+  const buildOptions = { contentDir: path.join(root, 'content'), outDir, registryPath };
+  if (siteUrl) {
+    await writeFile(siteConfigPath, JSON.stringify({ url: siteUrl }), 'utf8');
+    Object.assign(buildOptions, { publicDir, siteConfigPath });
+  }
+
+  const result = await buildAll(buildOptions);
+  return { result, outDir, publicDir };
 }
 
 function page(frontmatterExtra, body) {
@@ -69,6 +78,19 @@ describe('buildAll: happy path', () => {
 
     const moduleContent = await readFile(path.join(outDir, 'uk', 'research.ts'), 'utf8');
     expect(moduleContent).toContain('"slug": "research"');
+
+    const loaders = await readFile(path.join(outDir, 'loaders.ts'), 'utf8');
+    expect(loaders).not.toContain("'uk/research'");
+  });
+
+  it('generates a loader thunk for every published page, keyed "locale/slug"', async () => {
+    const { result, outDir } = await setup({
+      'content/uk/overview.md': page({}, '## Розділ\n\nТекст.\n'),
+    });
+    expect(result.ok).toBe(true);
+
+    const loaders = await readFile(path.join(outDir, 'loaders.ts'), 'utf8');
+    expect(loaders).toContain("'uk/overview': () => import('./uk/overview').then((m) => m.default),");
   });
 
   it('orders published pages in the manifest by "order"', async () => {
@@ -164,6 +186,14 @@ describe('buildAll: frontmatter validation', () => {
     });
     expect(result.ok).toBe(false);
     expect(result.errors.join('\n')).toMatch(/hero.*nope/i);
+  });
+
+  it('rejects the reserved "gallery" slug', async () => {
+    const { result } = await setup({
+      'content/uk/gallery.md': page({ slug: 'gallery' }, 'Текст'),
+    });
+    expect(result.ok).toBe(false);
+    expect(result.errors.join('\n')).toMatch(/reserved/);
   });
 });
 
@@ -292,5 +322,102 @@ describe('buildAll: checklist shortcode', () => {
     });
     expect(result.ok).toBe(false);
     expect(result.errors.join('\n')).toMatch(/no items/);
+  });
+});
+
+describe('buildAll: photo captions for the gallery', () => {
+  it('captures alt text and caption from the first use of a photo', async () => {
+    const { result, outDir } = await setup({
+      'content/uk/overview.md': page({}, '## Розділ\n\n![Панорама ділянки](panorama "Червень 2026")\n'),
+    });
+    expect(result.ok).toBe(true);
+
+    const captions = await readFile(path.join(outDir, 'uk', 'photo-captions.ts'), 'utf8');
+    expect(captions).toContain('"alt": "Панорама ділянки"');
+    expect(captions).toContain('"caption": "Червень 2026"');
+  });
+
+  it('does not pull captions from an unpublished page', async () => {
+    const { result, outDir } = await setup({
+      'content/uk/overview.md': page(
+        { published: false },
+        '## Розділ\n\n![Панорама ділянки](panorama "Червень 2026")\n',
+      ),
+    });
+    expect(result.ok).toBe(true);
+
+    const captions = await readFile(path.join(outDir, 'uk', 'photo-captions.ts'), 'utf8');
+    expect(captions).not.toContain('panorama');
+  });
+
+  it('keeps the caption from the earliest-order page when a photo is used on more than one page', async () => {
+    const { result, outDir } = await setup({
+      'content/uk/second.md': page(
+        { slug: 'second', order: 2, title: 'Другий' },
+        '## Розділ\n\n![Пізніший опис](panorama)\n',
+      ),
+      'content/uk/first.md': page(
+        { slug: 'first', order: 1, title: 'Перший' },
+        '## Розділ\n\n![Ранній опис](panorama)\n',
+      ),
+    });
+    expect(result.ok).toBe(true);
+
+    const captions = await readFile(path.join(outDir, 'uk', 'photo-captions.ts'), 'utf8');
+    expect(captions).toContain('"alt": "Ранній опис"');
+    expect(captions).not.toContain('Пізніший опис');
+  });
+});
+
+describe('buildAll: sitemap.xml and robots.txt', () => {
+  it('is skipped when publicDir/siteConfigPath are not provided', async () => {
+    const { result, publicDir } = await setup({
+      'content/uk/overview.md': page({}, 'Текст'),
+    });
+    expect(result.ok).toBe(true);
+    await expect(readFile(path.join(publicDir, 'sitemap.xml'), 'utf8')).rejects.toThrow();
+  });
+
+  it('lists every published page plus the gallery, and skips unpublished pages', async () => {
+    const { result, publicDir } = await setup(
+      {
+        'content/uk/overview.md': page({}, 'Текст'),
+        'content/uk/geology.md': page({ slug: 'geology', order: 2, title: 'Геологія' }, 'Текст'),
+        'content/uk/research.md': page({ slug: 'research', order: 3, published: false }, 'Текст'),
+      },
+      { siteUrl: 'https://example.test' },
+    );
+    expect(result.ok).toBe(true);
+
+    const sitemap = await readFile(path.join(publicDir, 'sitemap.xml'), 'utf8');
+    expect(sitemap).toContain('<loc>https://example.test/uk</loc>');
+    expect(sitemap).toContain('<loc>https://example.test/uk/geology</loc>');
+    expect(sitemap).toContain('<loc>https://example.test/uk/gallery</loc>');
+    expect(sitemap).not.toContain('research');
+    expect(sitemap).toContain('<lastmod>2026-07-14</lastmod>');
+  });
+
+  it('does not include a gallery entry for a locale with no overview', async () => {
+    const { result, publicDir } = await setup(
+      { 'content/uk/overview.md': page({}, 'Текст') },
+      { siteUrl: 'https://example.test' },
+    );
+    expect(result.ok).toBe(true);
+
+    const sitemap = await readFile(path.join(publicDir, 'sitemap.xml'), 'utf8');
+    expect(sitemap).not.toContain('/en/gallery');
+    expect(sitemap).not.toContain('/de/gallery');
+  });
+
+  it('points robots.txt at the sitemap', async () => {
+    const { result, publicDir } = await setup(
+      { 'content/uk/overview.md': page({}, 'Текст') },
+      { siteUrl: 'https://example.test' },
+    );
+    expect(result.ok).toBe(true);
+
+    const robots = await readFile(path.join(publicDir, 'robots.txt'), 'utf8');
+    expect(robots).toContain('Sitemap: https://example.test/sitemap.xml');
+    expect(robots).toContain('Allow: /');
   });
 });

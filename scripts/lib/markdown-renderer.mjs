@@ -183,6 +183,14 @@ function registerImages(md, photos) {
     (env.photoIds ??= []);
     if (!env.photoIds.includes(id)) env.photoIds.push(id);
 
+    // First occurrence of a photo wins its caption — used to build the
+    // locale's gallery, which has no markdown context of its own to draw
+    // alt text/captions from (see scripts/lib/content-pipeline.mjs).
+    (env.photoCaptions ??= {});
+    if (!env.photoCaptions[id]) {
+      env.photoCaptions[id] = { alt, caption };
+    }
+
     const strings = UI_STRINGS[env.locale];
     const escAlt = md.utils.escapeHtml(alt);
     const figcaption = caption ? `\n  <figcaption>${md.utils.escapeHtml(caption)}</figcaption>` : '';
@@ -322,7 +330,13 @@ export function createMarkdownRenderer(photos) {
 
 /** Renders one markdown file body. `env.locale` must be set beforehand. */
 export function renderPage(md, body, locale) {
-  const env = { locale, errors: [], headings: [], photoIds: [] };
+  const env = { locale, errors: [], headings: [], photoIds: [], photoCaptions: {} };
   const html = md.render(body, env);
-  return { html, headings: env.headings, photoIds: env.photoIds, errors: env.errors };
+  return {
+    html,
+    headings: env.headings,
+    photoIds: env.photoIds,
+    photoCaptions: env.photoCaptions,
+    errors: env.errors,
+  };
 }

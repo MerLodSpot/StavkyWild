@@ -10,6 +10,8 @@ const options = {
   contentDir: path.join(root, 'content'),
   outDir: path.join(root, 'src/app/core/content/generated'),
   registryPath: path.join(root, 'src/app/core/content/photos.registry.json'),
+  publicDir: path.join(root, 'public'),
+  siteConfigPath: path.join(root, 'src/app/core/config/site.json'),
 };
 
 async function run() {
