@@ -97,6 +97,44 @@
   }
 }
 
+// The panel wraps nav + locale switcher. On wide viewports it collapses to
+// `display: contents` so its children sit inline in `.site-header`'s flex
+// row exactly as before this element existed; the mobile media query below
+// turns it into an actual collapsible dropdown.
+.site-header__panel {
+  display: contents;
+}
+
+.site-header__menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-muted);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-limestone);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  &:hover {
+    color: var(--color-sage);
+    border-color: var(--color-sage);
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}
+
 .site-header__theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -127,5 +165,60 @@
 
   &:focus-visible {
     @include mixins.focus-ring;
+  }
+}
+
+// Below this width the nav + locale switcher no longer fit on one line
+// without wrapping into several rows (the original bug report: a header
+// tall enough to cover the first screenful of content on a phone). They
+// collapse into a single dropdown toggled by the hamburger button instead,
+// pushing content down only while open rather than overlaying it.
+@media (max-width: 720px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .site-header__brand {
+    flex: 1 1 auto;
+  }
+
+  .site-header__menu-toggle {
+    display: inline-flex;
+    order: 1;
+  }
+
+  .site-header__theme-toggle {
+    order: 2;
+    padding: var(--space-1);
+  }
+
+  .site-header__theme-toggle-text {
+    @include mixins.visually-hidden;
+  }
+
+  .site-header__panel {
+    display: none;
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-height: min(60vh, 24rem);
+    overflow-y: auto;
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: var(--border-width) solid var(--color-limestone);
+
+    &.is-open {
+      display: flex;
+    }
+  }
+
+  .site-header__nav ul {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .site-header__locales {
+    flex-wrap: wrap;
   }
 }

@@ -1,59 +1,96 @@
-# StavkyWild
+# Ставки (StavkyWild)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.6.
+Сайт-польовий щоденник про невелику природну ділянку: геологія, рослини, тварини, антропогенний вплив. Три мови (uk/en/de), статична збірка (Angular + prerender), хоститься на Firebase Hosting.
 
-## Development server
+Це не наукове дослідження — особисті спостереження. Детальна архітектура й історія рішень — у [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Швидкий старт
 
 ```bash
-ng generate component component-name
+npm install
+npm run dev
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Відкриє `http://localhost:4200`. `npm run dev` одночасно стежить за `content/` (перегенеровує сторінки при зміні `.md`) і піднімає Angular dev-сервер.
+
+## Як додати новий текст
+
+Правиш `.md` у `content/uk/`, `content/en/`, `content/de/` — і все, коду чіпати не треба.
+
+- **Дописати абзац/факт у наявний розділ** — просто відредагуй відповідний `.md` файл.
+- **Новий розділ (сторінка)** — створи `content/uk/новий-розділ.md` з frontmatter:
+  ```yaml
+  ---
+  title: Назва розділу
+  description: Короткий опис для SEO
+  slug: novyi-rozdil
+  order: 8
+  published: true
+  updated: 2026-07-15
+  ---
+  ```
+  Роут, пункт меню, sitemap і prerender з'являться самі. **Якщо сайт багатомовний** (у тебе так), онови цей самий розділ у `content/en/` і `content/de/` теж — інакше збірка впаде з помилкою (перевірка паритету між мовами).
+- **Приховати розділ, не видаляючи** — постав `published: false` у frontmatter.
+
+### Шорткоди в markdown
+
+```markdown
+::: hypothesis likelihood="70" title="Назва гіпотези"
+Текст гіпотези.
+:::
+
+::: note
+Примітка.
+:::
+
+::: warning
+Попередження.
+:::
+
+::: checklist
+- [ ] Пункт
+- [x] Виконаний пункт
+:::
+```
+
+Список шорткодів закритий — друкарська помилка в назві шорткоду завалить збірку, а не мовчки покаже порожній блок.
+
+## Як додати фото
+
+1. Стисни фото в WebP і поклади в `public/images/<якийсь-id>.webp`.
+2. Додай запис у `src/app/core/content/photos.registry.json`:
+   ```json
+   "новий-id": { "id": "новий-id", "file": "/images/новий-id.webp", "width": 1280, "height": 960 }
+   ```
+   (реальні піксельні розміри файлу — потрібні, щоб верстка не стрибала при завантаженні).
+3. Згадай у markdown: `![alt-текст для скрінрідерів](новий-id "видимий підпис під фото")`.
+   - Текст у квадратних дужках — це `alt`, він **не показується візуально**, лише для скрінрідерів.
+   - Текст у лапках після id — необов'язковий видимий підпис.
+
+## Команди
 
 ```bash
-ng generate --help
+npm run dev            # dev-сервер + вотчер контенту
+npm run content:build  # один раз перегенерувати сторінки з content/
+npm test               # Angular-тести (компоненти, сервіси, axe-аудит доступності)
+npm run content:test   # тести конвеєра контенту (валідація, шорткоди, паритет мов)
+npm run build           # production-збірка + prerender у dist/StavkyWild/browser
+npm run deploy          # build + ручний деплой на Firebase Hosting
 ```
 
-## Building
+Перед комітом варто прогнати `npm test` і `npm run content:test` — обидва мають бути зеленими.
 
-To build the project run:
+## Деплой
 
-```bash
-ng build
+Push у `master` автоматично деплоїть на бойовий сайт (`stavkywild.web.app`) через GitHub Actions. Pull request отримує тимчасове preview-посилання. Ручний деплой — `npm run deploy`.
+
+## Структура проєкту
+
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+content/uk|en|de/   тексти сторінок (тут працюєш найчастіше)
+public/images/      фото (WebP)
+public/fonts/       самостійно хостовані шрифти
+scripts/            конвеєр markdown → HTML (на етапі збірки, не в браузері)
+src/app/            Angular-застосунок
+docs/ARCHITECTURE.md  повна архітектура, рішення, історія змін
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

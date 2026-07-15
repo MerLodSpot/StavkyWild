@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
@@ -11,36 +11,62 @@ import { ThemeService } from '../../core/services/theme.service';
 @Component({
   selector: 'app-header',
   imports: [RouterLink, RouterLinkActive],
+  host: {
+    '(document:keydown.escape)': 'onEscape()',
+    '(document:click)': 'onDocumentClick($event)',
+  },
   template: `
     <header class="site-header">
       <a class="site-header__brand" [routerLink]="['/', locale()]" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
         {{ strings().siteName }}
       </a>
 
-      <nav class="site-header__nav" [attr.aria-label]="strings().mainNavAriaLabel">
-        <ul>
-          @for (page of navPages(); track page.slug) {
-            <li>
-              <a [routerLink]="['/', locale(), page.slug]" routerLinkActive="is-active">{{ page.title }}</a>
-            </li>
+      <button
+        #menuToggle
+        type="button"
+        class="site-header__menu-toggle"
+        (click)="toggleMenu()"
+        aria-controls="site-header-panel"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="strings().menuToggleAriaLabel(menuOpen())"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (menuOpen()) {
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          } @else {
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
           }
-          <li>
-            <a [routerLink]="['/', locale(), 'gallery']" routerLinkActive="is-active">{{ strings().galleryNavLabel }}</a>
-          </li>
-        </ul>
-      </nav>
+        </svg>
+      </button>
 
-      @if (availableLocales().length > 1) {
-        <ul class="site-header__locales" [attr.aria-label]="strings().localeSwitcherAriaLabel">
-          @for (l of availableLocales(); track l) {
+      <div class="site-header__panel" id="site-header-panel" [class.is-open]="menuOpen()">
+        <nav class="site-header__nav" [attr.aria-label]="strings().mainNavAriaLabel">
+          <ul>
+            @for (page of navPages(); track page.slug) {
+              <li>
+                <a [routerLink]="['/', locale(), page.slug]" routerLinkActive="is-active" (click)="closeMenu()">{{ page.title }}</a>
+              </li>
+            }
             <li>
-              <a [routerLink]="localeHref(l)" [lang]="l" [attr.aria-current]="l === locale() ? 'true' : null">
-                {{ LOCALE_NAMES[l] }}
-              </a>
+              <a [routerLink]="['/', locale(), 'gallery']" routerLinkActive="is-active" (click)="closeMenu()">{{
+                strings().galleryNavLabel
+              }}</a>
             </li>
-          }
-        </ul>
-      }
+          </ul>
+        </nav>
+
+        @if (availableLocales().length > 1) {
+          <ul class="site-header__locales" [attr.aria-label]="strings().localeSwitcherAriaLabel">
+            @for (l of availableLocales(); track l) {
+              <li>
+                <a [routerLink]="localeHref(l)" [lang]="l" [attr.aria-current]="l === locale() ? 'true' : null" (click)="closeMenu()">
+                  {{ LOCALE_NAMES[l] }}
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
 
       <button
         type="button"
@@ -91,7 +117,10 @@ export class Header {
   private readonly router = inject(Router);
   private readonly localeService = inject(LocaleService);
   private readonly content = inject(ContentService);
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
   protected readonly theme = inject(ThemeService);
+
+  private readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>('menuToggle');
 
   readonly locale = this.localeService.current;
 
@@ -105,10 +134,42 @@ export class Header {
 
   readonly availableLocales = computed(() => LOCALES.filter((l) => this.content.pagesFor(l).length > 0));
 
+  protected readonly menuOpen = signal(false);
+
   private readonly navigationEnd = toSignal(
     this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)),
     { initialValue: null },
   );
+
+  constructor() {
+    // Close the mobile nav panel whenever a route change completes, so it
+    // doesn't stay open (covering the new page) after tapping a link.
+    effect(() => {
+      this.navigationEnd();
+      this.menuOpen.set(false);
+    });
+  }
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  protected onEscape(): void {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    this.menuToggle()?.nativeElement.focus();
+  }
+
+  protected onDocumentClick(event: Event): void {
+    if (!this.menuOpen()) return;
+    if (!this.elementRef.nativeElement.contains(event.target as Node)) {
+      this.menuOpen.set(false);
+    }
+  }
 
   protected localeHref(locale: Locale): string {
     this.navigationEnd(); // recompute on every navigation, current slug lives in router.url
