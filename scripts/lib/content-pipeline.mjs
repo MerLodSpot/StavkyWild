@@ -241,6 +241,28 @@ export async function buildAll({ contentDir, outDir, registryPath, publicDir, si
     pagesByLocale[locale] = pages;
   }
 
+  // Parity check (ARCHITECTURE.md §3.6, activated at stage 9): once more
+  // than one locale has any content at all, every slug must exist in all of
+  // them (published or not — research.md being unpublished everywhere still
+  // counts as present everywhere). Locales with zero files yet (a language
+  // not started at all) are exempt, same as before stage 9.
+  const localesWithContent = ALL_LOCALES.filter((locale) => pagesByLocale[locale].length > 0);
+  if (localesWithContent.length > 1) {
+    const slugsByLocale = Object.fromEntries(
+      localesWithContent.map((locale) => [locale, new Set(pagesByLocale[locale].map((p) => p.meta.slug))]),
+    );
+    const allSlugs = new Set(localesWithContent.flatMap((locale) => [...slugsByLocale[locale]]));
+    for (const slug of allSlugs) {
+      const missingIn = localesWithContent.filter((locale) => !slugsByLocale[locale].has(slug));
+      if (missingIn.length > 0) {
+        const presentIn = localesWithContent.filter((locale) => slugsByLocale[locale].has(slug));
+        errors.push(
+          `Page "${slug}" exists in ${presentIn.join(', ')} but is missing in ${missingIn.join(', ')} — add content/<locale>/${slug}.md or remove it from the other locales`,
+        );
+      }
+    }
+  }
+
   if (errors.length > 0) {
     return { ok: false, errorCount: errors.length, errors };
   }

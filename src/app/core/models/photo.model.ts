@@ -10,7 +10,7 @@ export interface PhotoAsset {
   readonly file: string;
   readonly width: number;
   readonly height: number;
-  /** Populated once compressed web variants exist; absent during development. */
+  /** Reserved for future responsive-width variants; `file` is a compressed WebP directly, not via srcset (see photos.registry.ts). */
   readonly srcset?: readonly ImageVariant[];
 }
 

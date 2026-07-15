@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import chokidar from 'chokidar';
@@ -27,6 +28,10 @@ async function run() {
     console.error('');
     return;
   }
+
+  // buildAll() wipes and recreates outDir on every rebuild — see build-content.mjs.
+  const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  await writeFile(path.join(options.outDir, 'version.ts'), `export const APP_VERSION = ${JSON.stringify(pkg.version)};\n`, 'utf8');
 
   console.log(`[content] rebuilt ${result.pageCount} page(s) in ${ms}ms`);
 }

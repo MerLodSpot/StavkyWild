@@ -206,6 +206,18 @@ describe('buildAll: markdown body validation', () => {
     expect(result.errors.join('\n')).toMatch(/Unknown shortcode/);
   });
 
+  // Regression: a bare closing `:::` followed by a blank line and then a
+  // Latin-script paragraph was misread as an opening fence for a shortcode
+  // named after the paragraph's first word (":::People", ":::An", …) —
+  // \s* in the detector regex matched across the newlines. Only reproduces
+  // with Latin-script prose; Cyrillic doesn't match [A-Za-z-].
+  it('does not mistake a closing ::: + blank line + Latin paragraph for a shortcode', async () => {
+    const { result } = await setup({
+      'content/uk/overview.md': page({}, '::: note\ntext\n:::\n\nPeople keep visiting the site.\n'),
+    });
+    expect(result.ok).toBe(true);
+  });
+
   it('rejects an H1 in the markdown body', async () => {
     const { result } = await setup({
       'content/uk/overview.md': page({}, '# Заголовок\n\nТекст\n'),
@@ -419,5 +431,36 @@ describe('buildAll: sitemap.xml and robots.txt', () => {
     const robots = await readFile(path.join(publicDir, 'robots.txt'), 'utf8');
     expect(robots).toContain('Sitemap: https://example.test/sitemap.xml');
     expect(robots).toContain('Allow: /');
+  });
+});
+
+describe('buildAll: locale parity (ARCHITECTURE.md §3.6, stage 9)', () => {
+  it('passes when a single locale has content (no other locale to compare against)', async () => {
+    const { result } = await setup({
+      'content/uk/overview.md': page({}, 'Текст'),
+      'content/uk/geology.md': page({ slug: 'geology', order: 2 }, 'Текст'),
+    });
+    expect(result.ok).toBe(true);
+  });
+
+  it('fails when a second locale is missing a page the first one has', async () => {
+    const { result } = await setup({
+      'content/uk/overview.md': page({}, 'Текст'),
+      'content/uk/geology.md': page({ slug: 'geology', order: 2 }, 'Текст'),
+      'content/en/overview.md': page({}, 'Text'),
+      // en has no geology.md
+    });
+    expect(result.ok).toBe(false);
+    expect(result.errors.join('\n')).toMatch(/"geology".*missing in en/);
+  });
+
+  it('passes when every locale with content has the same slugs, published or not', async () => {
+    const { result } = await setup({
+      'content/uk/overview.md': page({}, 'Текст'),
+      'content/uk/research.md': page({ slug: 'research', order: 2, published: false }, 'Текст'),
+      'content/en/overview.md': page({}, 'Text'),
+      'content/en/research.md': page({ slug: 'research', order: 2, published: false }, 'Text'),
+    });
+    expect(result.ok).toBe(true);
   });
 });

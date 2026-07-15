@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { UI_STRINGS } from '../../core/i18n/ui-strings';
+import { LocaleService } from '../../core/services/locale.service';
 
 @Component({
   selector: 'app-skip-link',
-  template: `<a class="skip-link" href="#main-content">Перейти до основного вмісту</a>`,
+  template: `<a class="skip-link" href="#main-content">{{ strings().skipToContent }}</a>`,
   styles: [
     `
       .skip-link {
@@ -24,4 +26,7 @@ import { Component } from '@angular/core';
     `,
   ],
 })
-export class SkipLink {}
+export class SkipLink {
+  private readonly localeService = inject(LocaleService);
+  protected readonly strings = computed(() => UI_STRINGS[this.localeService.current()]);
+}

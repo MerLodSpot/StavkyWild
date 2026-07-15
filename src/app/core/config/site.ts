@@ -7,4 +7,6 @@ import siteConfig from './site.json';
  * so there is exactly one place to update.
  */
 export const SITE_URL: string = siteConfig.url;
-export const SITE_NAME: string = siteConfig.siteName;
+
+/** Updated by hand in site.json whenever the site's content changes meaningfully — not auto-derived. */
+export const LAST_UPDATED: string = siteConfig.lastUpdated;

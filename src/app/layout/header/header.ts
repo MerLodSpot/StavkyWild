@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { LOCALES, LOCALE_NAMES, type Locale } from '../../core/models/locale.model';
+import { UI_STRINGS } from '../../core/i18n/ui-strings';
 import { LocaleService } from '../../core/services/locale.service';
 import { ContentService } from '../../core/services/content.service';
 import { ThemeService } from '../../core/services/theme.service';
@@ -13,10 +14,10 @@ import { ThemeService } from '../../core/services/theme.service';
   template: `
     <header class="site-header">
       <a class="site-header__brand" [routerLink]="['/', locale()]" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-        Ставки
+        {{ strings().siteName }}
       </a>
 
-      <nav class="site-header__nav" aria-label="Основна навігація">
+      <nav class="site-header__nav" [attr.aria-label]="strings().mainNavAriaLabel">
         <ul>
           @for (page of navPages(); track page.slug) {
             <li>
@@ -24,13 +25,13 @@ import { ThemeService } from '../../core/services/theme.service';
             </li>
           }
           <li>
-            <a [routerLink]="['/', locale(), 'gallery']" routerLinkActive="is-active">Галерея</a>
+            <a [routerLink]="['/', locale(), 'gallery']" routerLinkActive="is-active">{{ strings().galleryNavLabel }}</a>
           </li>
         </ul>
       </nav>
 
       @if (availableLocales().length > 1) {
-        <ul class="site-header__locales" aria-label="Вибір мови">
+        <ul class="site-header__locales" [attr.aria-label]="strings().localeSwitcherAriaLabel">
           @for (l of availableLocales(); track l) {
             <li>
               <a [routerLink]="localeHref(l)" [lang]="l" [attr.aria-current]="l === locale() ? 'true' : null">
@@ -94,18 +95,11 @@ export class Header {
 
   readonly locale = this.localeService.current;
 
-  private static readonly THEME_MODE_TEXT: Record<string, string> = {
-    auto: 'Авто',
-    light: 'Світла',
-    dark: 'Темна',
-  };
+  protected readonly strings = computed(() => UI_STRINGS[this.locale()]);
 
-  protected readonly themeModeText = computed(() => Header.THEME_MODE_TEXT[this.theme.mode()]);
+  protected readonly themeModeText = computed(() => this.strings().themeModeText[this.theme.mode()]);
 
-  protected readonly themeLabel = computed(() => {
-    const next: Record<string, string> = { auto: 'світлу', light: 'темну', dark: 'авто (за системою)' };
-    return `Тема оформлення: ${this.themeModeText().toLowerCase()}. Натисніть, щоб увімкнути ${next[this.theme.mode()]}`;
-  });
+  protected readonly themeLabel = computed(() => this.strings().themeToggleAriaLabel(this.theme.mode()));
 
   readonly navPages = computed(() => this.content.pagesFor(this.locale()).filter((p) => p.slug !== 'overview'));
 

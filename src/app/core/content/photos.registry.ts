@@ -10,8 +10,10 @@ import type { PhotoAsset } from '../models/photo.model';
  * required so NgOptimizedImage and the markdown build step can reserve
  * layout space and avoid content shifting while images load.
  *
- * `srcset` is left unset until compressed WebP variants are prepared;
- * only photos.registry.json changes when that happens, markdown content
- * stays untouched.
+ * Photos are compressed WebP directly (`file` points straight at the
+ * `.webp`) rather than via `srcset` — WebP has near-universal browser
+ * support, so a same-format fallback variant wasn't worth the extra
+ * complexity. `srcset`/`ImageVariant` stay in the model for a future
+ * responsive-width variant (thumbnail vs. full-size), not format fallback.
  */
 export const PHOTOS: Record<string, PhotoAsset> = photosData;

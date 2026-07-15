@@ -1,74 +1,104 @@
 {
   "panorama": {
     "id": "panorama",
-    "file": "/images/panorama.jpg",
+    "file": "/images/panorama.webp",
     "width": 1536,
     "height": 1152
   },
   "limestone-sample": {
     "id": "limestone-sample",
-    "file": "/images/limestone-sample.jpg",
+    "file": "/images/limestone-sample.webp",
     "width": 1152,
     "height": 1536
   },
   "pit-outcrop": {
     "id": "pit-outcrop",
-    "file": "/images/pit-outcrop.png",
+    "file": "/images/pit-outcrop.webp",
     "width": 1280,
     "height": 960
   },
   "vegetation-1": {
     "id": "vegetation-1",
-    "file": "/images/vegetation-1.jpg",
+    "file": "/images/vegetation-1.webp",
     "width": 1152,
     "height": 1536
   },
   "vegetation-2": {
     "id": "vegetation-2",
-    "file": "/images/vegetation-2.jpg",
+    "file": "/images/vegetation-2.webp",
     "width": 1152,
     "height": 1536
   },
   "snail-shells": {
     "id": "snail-shells",
-    "file": "/images/snail-shells.jpg",
+    "file": "/images/snail-shells.webp",
     "width": 1152,
     "height": 1536
   },
   "litter-construction": {
     "id": "litter-construction",
-    "file": "/images/litter-construction.jpg",
+    "file": "/images/litter-construction.webp",
     "width": 960,
     "height": 1280
   },
   "litter-household": {
     "id": "litter-household",
-    "file": "/images/litter-household.jpg",
+    "file": "/images/litter-household.webp",
     "width": 960,
     "height": 1280
   },
   "tires-in-pit": {
     "id": "tires-in-pit",
-    "file": "/images/tires-in-pit.jpg",
+    "file": "/images/tires-in-pit.webp",
     "width": 1280,
     "height": 960
   },
   "map-satellite": {
     "id": "map-satellite",
-    "file": "/images/map-satellite.png",
-    "width": 2178,
-    "height": 1188
+    "file": "/images/map-satellite.webp",
+    "width": 1920,
+    "height": 1047
   },
   "map-boundaries": {
     "id": "map-boundaries",
-    "file": "/images/map-boundaries.png",
+    "file": "/images/map-boundaries.webp",
     "width": 1414,
     "height": 844
   },
   "map-finds": {
     "id": "map-finds",
-    "file": "/images/map-finds.png",
+    "file": "/images/map-finds.webp",
     "width": 999,
     "height": 844
+  },
+  "view-back": {
+    "id": "view-back",
+    "file": "/images/view-back.webp",
+    "width": 1280,
+    "height": 960
+  },
+  "blackberry": {
+    "id": "blackberry",
+    "file": "/images/blackberry.webp",
+    "width": 1280,
+    "height": 960
+  },
+  "lake": {
+    "id": "lake",
+    "file": "/images/lake.webp",
+    "width": 1280,
+    "height": 960
+  },
+  "right-of-pit": {
+    "id": "right-of-pit",
+    "file": "/images/right-of-pit.webp",
+    "width": 1280,
+    "height": 960
+  },
+  "straight-ahead": {
+    "id": "straight-ahead",
+    "file": "/images/straight-ahead.webp",
+    "width": 1280,
+    "height": 960
   }
 }

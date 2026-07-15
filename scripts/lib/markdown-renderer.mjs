@@ -302,7 +302,13 @@ function registerTables(md) {
 
 export function findUnknownShortcodes(body) {
   const errors = [];
-  const re = /^:::\s*([A-Za-z-]+)/gm;
+  // [ \t]*, not \s* — \s matches newlines too, so a bare closing `:::` right
+  // before a blank line and then a Latin-script paragraph (e.g. "People…")
+  // was matching as if ":::People" were an opening fence. Only ever surfaced
+  // once Latin-script (en/de) content existed — Cyrillic prose doesn't match
+  // [A-Za-z-]. Real bug, not a content formatting issue: name must stay on
+  // the same line as the fence.
+  const re = /^:::[ \t]*([A-Za-z-]+)/gm;
   let match;
   while ((match = re.exec(body))) {
     if (!KNOWN_SHORTCODES.includes(match[1])) {

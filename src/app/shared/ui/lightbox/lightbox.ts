@@ -1,4 +1,5 @@
 import { Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
+import { UI_STRINGS } from '../../../core/i18n/ui-strings';
 import { LightboxService } from '../../../core/services/lightbox.service';
 import { LocaleService } from '../../../core/services/locale.service';
 import { ContentService } from '../../../core/services/content.service';
@@ -9,10 +10,10 @@ import { PHOTOS } from '../../../core/content/photos.registry';
   template: `
     <dialog #dialog class="lightbox" (close)="onDialogClose()" (keydown)="onKeydown($event)">
       @if (photo(); as p) {
-        <button type="button" class="lightbox__close" (click)="close()" aria-label="Закрити">✕</button>
+        <button type="button" class="lightbox__close" (click)="close()" [attr.aria-label]="strings().lightboxClose">✕</button>
         @if (service.hasMultiple()) {
-          <button type="button" class="lightbox__prev" (click)="service.prev()" aria-label="Попереднє фото">‹</button>
-          <button type="button" class="lightbox__next" (click)="service.next()" aria-label="Наступне фото">›</button>
+          <button type="button" class="lightbox__prev" (click)="service.prev()" [attr.aria-label]="strings().lightboxPrev">‹</button>
+          <button type="button" class="lightbox__next" (click)="service.next()" [attr.aria-label]="strings().lightboxNext">›</button>
         }
         <figure>
           <img [src]="p.file" [alt]="p.alt" [width]="p.width" [height]="p.height" />
@@ -31,6 +32,8 @@ export class Lightbox {
   private readonly content = inject(ContentService);
 
   private readonly dialogRef = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  protected readonly strings = computed(() => UI_STRINGS[this.localeService.current()]);
 
   // <dialog> traps focus while open, but does NOT reliably restore it to the
   // trigger on close — verified empirically (it landed on <body>), so it's

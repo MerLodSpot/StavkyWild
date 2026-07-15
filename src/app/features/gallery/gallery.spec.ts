@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { Locale } from '../../core/models/locale.model';
 import type { PhotoCaption } from '../../core/models/photo.model';
+import { UI_STRINGS } from '../../core/i18n/ui-strings';
 import { ContentService } from '../../core/services/content.service';
 import { LocaleService } from '../../core/services/locale.service';
 import { LightboxService } from '../../core/services/lightbox.service';
@@ -67,6 +68,6 @@ describe('Gallery', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.gallery-grid')).toBeNull();
-    expect(el.textContent).toContain('Фото для цієї мови ще немає.');
+    expect(el.textContent).toContain(UI_STRINGS.en.galleryEmpty);
   });
 });

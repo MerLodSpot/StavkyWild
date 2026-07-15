@@ -1,7 +1,8 @@
 import { DOCUMENT, Service, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { LOCALES, type Locale } from '../models/locale.model';
-import { SITE_NAME, SITE_URL } from '../config/site';
+import { SITE_URL } from '../config/site';
+import { UI_STRINGS } from '../i18n/ui-strings';
 import { ContentService } from './content.service';
 
 const HREFLANG_ATTR = 'data-seo-hreflang';
@@ -15,7 +16,7 @@ export class SeoService {
 
   /** Sets title, description and hreflang alternates for the given locale/slug. */
   setPage(opts: { title: string; description: string; locale: Locale; slug: string }): void {
-    this.title.setTitle(`${opts.title} — ${SITE_NAME}`);
+    this.title.setTitle(`${opts.title} — ${UI_STRINGS[opts.locale].siteName}`);
     this.meta.updateTag({ name: 'description', content: opts.description });
     this.setCanonical(opts.locale, opts.slug);
     this.setHreflang(opts.locale, opts.slug);

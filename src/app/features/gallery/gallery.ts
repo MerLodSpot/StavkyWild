@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { UI_STRINGS } from '../../core/i18n/ui-strings';
 import { LocaleService } from '../../core/services/locale.service';
 import { ContentService } from '../../core/services/content.service';
 import { LightboxService } from '../../core/services/lightbox.service';
@@ -19,7 +20,7 @@ interface GalleryPhoto {
   imports: [NgOptimizedImage],
   template: `
     <div class="gallery-page">
-      <h1>Галерея</h1>
+      <h1>{{ strings().galleryTitle }}</h1>
       @if (photos().length > 0) {
         <ul class="gallery-grid">
           @for (photo of photos(); track photo.id) {
@@ -28,7 +29,7 @@ interface GalleryPhoto {
                 type="button"
                 class="gallery-grid__trigger"
                 (click)="openPhoto(photo.id)"
-                [attr.aria-label]="'Відкрити фото на весь екран: ' + photo.alt"
+                [attr.aria-label]="strings().openPhotoAriaLabel(photo.alt)"
               >
                 <img [ngSrc]="photo.file" [width]="photo.width" [height]="photo.height" [alt]="photo.alt" />
               </button>
@@ -36,7 +37,7 @@ interface GalleryPhoto {
           }
         </ul>
       } @else {
-        <p>Фото для цієї мови ще немає.</p>
+        <p>{{ strings().galleryEmpty }}</p>
       }
     </div>
   `,
@@ -48,11 +49,14 @@ export class Gallery {
   private readonly lightbox = inject(LightboxService);
   private readonly seo = inject(SeoService);
 
+  protected readonly strings = computed(() => UI_STRINGS[this.localeService.current()]);
+
   constructor() {
     effect(() => {
+      const strings = this.strings();
       this.seo.setPage({
-        title: 'Галерея',
-        description: 'Усі фотографії з ділянки Ставки в одному місці.',
+        title: strings.galleryTitle,
+        description: strings.galleryDescription,
         locale: this.localeService.current(),
         slug: 'gallery',
       });
