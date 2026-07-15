@@ -4,25 +4,26 @@ import { Component } from '@angular/core';
   selector: 'app-footer',
   template: `
     <footer class="site-footer">
-      <p>Ставки — польовий щоденник дикого урочища.</p>
+      <p class="site-footer__tagline">Ставки — польовий щоденник дикого урочища.</p>
+
+      <p class="site-footer__disclaimer">
+        Матеріали на цьому сайті — особисті польові спостереження однієї людини, а не наукове дослідження. Гіпотези та
+        оцінки ймовірності не підтверджені лабораторним аналізом чи фаховою експертизою — це припущення для
+        обговорення, а не встановлені факти.
+      </p>
+
+      <ul class="site-footer__links">
+        <li>
+          <a href="https://github.com/MerLodSpot/StavkyWild" target="_blank" rel="noopener noreferrer">
+            Код проєкту на GitHub
+            <span class="visually-hidden">(відкриється в новій вкладці)</span>
+          </a>
+        </li>
+        <!-- TODO(контакти): додати пункт(и) зі способом зв'язку, коли будуть готові, напр.:
+        <li><a href="mailto:...">Написати</a></li> -->
+      </ul>
     </footer>
   `,
-  styles: [
-    `
-      .site-footer {
-        max-width: var(--measure);
-        margin: var(--space-16) auto 0;
-        padding: var(--space-8) var(--space-4) var(--space-12);
-        border-top: var(--border-width) solid var(--color-limestone);
-        font-family: var(--font-ui);
-        font-size: var(--font-size-sm);
-        color: var(--color-muted);
-      }
-
-      p {
-        margin: 0;
-      }
-    `,
-  ],
+  styleUrl: './footer.scss',
 })
 export class Footer {}

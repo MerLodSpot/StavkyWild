@@ -1,0 +1,43 @@
+@use '../../styles/mixins';
+
+.site-footer {
+  max-width: var(--measure);
+  margin: var(--space-16) auto 0;
+  padding: var(--space-8) var(--space-4) var(--space-12);
+  border-top: var(--border-width) solid var(--color-limestone);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.site-footer__tagline {
+  margin: 0;
+}
+
+.site-footer__disclaimer {
+  margin: var(--space-3) 0 0;
+  max-width: 38rem;
+  line-height: var(--line-height-prose);
+}
+
+.site-footer__links {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+
+  a {
+    color: var(--color-sage);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include mixins.focus-ring;
+    }
+  }
+}
