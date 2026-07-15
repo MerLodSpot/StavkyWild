@@ -10,13 +10,13 @@
 
 **Якщо продовжуєш у новій розмові — почни звідси.** Розділи 1–15 нижче — незмінна специфікація (архітектурні рішення, контракти, план). Цей розділ — знімок того, що реально зроблено, і його треба оновлювати по ходу роботи, а не відкидати.
 
-Готово 7 із 9 етапів (таблиця в розділі 13). Сайт повністю функціональний: 6 сторінок uk-контенту, роутинг, лайтбокс, галерея, prerender у статичний HTML. Не готово: автоматизований a11y/Lighthouse-аудит (етап 8) і переклади en/de (етап 9).
+Готово 8 із 9 етапів (таблиця в розділі 13). Сайт повністю функціональний: 6 сторінок uk-контенту, роутинг, лайтбокс, галерея, prerender у статичний HTML, редизайн (світла/темна тема, self-hosted шрифти), автоматизований a11y-аудит. Не готово: переклади en/de (етап 9).
 
 Етапи 4–7 (роутинг, layout, контент uk, сторінка/галерея/лайтбокс, SEO/prerender), які раніше були незакомічені, тепер закомічені користувачем окремим комітом (`v1.0.0 release`). `git log` більше не показує лише `v0.0.0 init`.
 
-### 🎨 Редизайн (2026-07-15) — ще не закомічено
+### 🎨 Редизайн (2026-07-15) — закомічено користувачем
 
-Після `v1.0.0 release` користувач попросив зробити дизайн набагато кращим: "eco field journal" замість голого польового щоденника, світла+темна тема, self-hosted шрифти, більше глибини (тіні, іконки, hero-фото). Погоджений план і реалізація — див. §1, §2, §8 вище. **Ще не закомічено** — `git status` показує зміни в `docs/ARCHITECTURE.md`, `src/styles.scss`, `src/index.html`, `src/app/styles/_tokens.scss`, `src/app/styles/_markdown.scss`, header/footer/lightbox/gallery/page, плюс нові файли `src/app/core/services/theme.service.ts`, `src/app/styles/_fonts.scss`, `src/app/features/page/page.scss`, `public/fonts/`. Перед будь-якою деструктивною git-операцією — перевір `git status`.
+Після `v1.0.0 release` користувач попросив зробити дизайн набагато кращим: "eco field journal" замість голого польового щоденника, світла+темна тема, self-hosted шрифти, більше глибини (тіні, іконки, hero-фото). Погоджений план і реалізація — див. §1, §2, §8 вище. Перевірено користувачем і закомічено.
 
 Що саме зроблено:
 - **Self-hosted шрифти**: Literata (`--font-prose`) + Inter (`--font-ui`), користувач завантажив через google-webfonts-helper і поклав у `public/fonts/{literata,inter}/`. `@font-face` у новому `src/app/styles/_fonts.scss`, preload у `src/index.html`.
@@ -27,6 +27,15 @@
   2. Перемикання теми **без перезавантаження сторінки** не оновлювало `background-color` у `body`: `background` shorthand, де кольоровий шар — `var(--color-paper)`, ненадійно перераховувався в живому DOM при зміні `data-theme` (з релоадом працювало коректно). Виправлено розбиттям на явні `background-color`/`background-image`.
   3. `ThemeService` падав у Vitest (`window.matchMedia is not a function`) — jsdom має `document`, але не `matchMedia`. Guard `isBrowser` (лише `typeof document`) не покривав цей випадок; додано окремий `hasMatchMedia`.
 - Перевірено: типи (`tsc --noEmit`), `ng test` (18/18), `content:test` (33/33), `ng build` з prerender (8 маршрутів), і вручну в браузері — обидві теми, hero, лайтбокс (реальний клік, фокус повертається), тема-перемикач (auto→light→dark цикл).
+
+### ✅ Етап 8 (якість) завершено, окрім стиснення фото
+
+- **axe на кожному маршруті**: `src/app/a11y.spec.ts` — рендерить повний `<app-root>` (не лише роутований компонент) на кожній опублікованій сторінці uk-маніфесту + `/uk/gallery` + 404, ганяє `axe-core` (`src/app/testing/axe.ts`). Правило `color-contrast` вимкнено свідомо — jsdom не робить реальний layout/paint, контраст натомість перевірено обчисленням WCAG relative luminance для кожної пари токенів (§8). **0 порушень** з першого прогону.
+- **Компонентні тести**: додано `header.spec.ts`, `gallery.spec.ts`, `lightbox.spec.ts`, `markdown-page.spec.ts`, `table-of-contents.spec.ts` — до цього була лише `lightbox.service.spec.ts`. Разом з існуючими — 46 тестів у `ng test`.
+- **Реальні знахідки в процесі**:
+  1. jsdom (принаймні ця версія) парсить `<dialog>` як `HTMLDialogElement`, але не реалізує `showModal()`/`close()` — тест `lightbox.spec.ts` поліфілить обидва методи мінімально (тільки `open`-стан і подія `close`), решта логіки (фокус, стрілки) — справжня.
+  2. `FakeContentService` у нових тестах мусить мати `pageMeta()` — `SeoService.setHreflang` викликає його з ефекту в `Gallery`/`Page`; забув спершу, тести падали з `TypeError: this.content.pageMeta is not a function`.
+- **Lighthouse** (`npx lighthouse` через `CHROME_PATH` на встановлений Edge — Chrome в системі немає) на `dist/StavkyWild/browser/uk` (статичний http-server, порт із `.claude/launch.json`): **Accessibility 100, Best Practices 100, SEO 100, Performance 61**. Перформанс просідає майже виключно через нестиснуті фото — `map-satellite.png` (2.9 МБ), `map-boundaries.png` (1.4 МБ), `map-finds.png` (0.8 МБ), `panorama.jpg` (660 КБ) — разом ≈5.7 МБ на одній сторінці (`overview`). Це той самий пункт, що вже в §7/§15 ("стиснення — на боці автора, пізніше"), редизайн лише зробив його помітнішим (hero-фото тепер LCP-елемент, коректно `eager`+`fetchpriority=high`, але вантажить оригінал 1536×1152 у блок ~380×285). **Користувач свідомо вирішив лишити стиснення фото на потім** — не чіпати без окремого запиту.
 
 ### ⚠️ Рантайм-SSR НЕМАЄ — це свідоме рішення, не забути при правках
 
@@ -48,7 +57,7 @@
 ```
 npm run content:build      # генерує src/app/core/content/generated/ (у .gitignore, обов'язково перед build/test)
 npx tsc -p tsconfig.app.json --noEmit
-npx ng test                # 18 тестів
+npx ng test                # 46 тестів (уключно з axe-аудитом усіх маршрутів у a11y.spec.ts)
 npx vitest run --config vitest.config.content.mts   # 33 тести
 npx ng build                # production-збірка + prerender ("Prerendered 8 static routes.")
 ```
@@ -121,6 +130,7 @@ npx ng build                # production-збірка + prerender ("Prerendered 
 | `gray-matter` | Frontmatter |
 | `chokidar` | Вотчер `content/` у dev-режимі |
 | `concurrently` | `npm run dev` = вотчер + `ng serve` |
+| `axe-core` | axe-аудит на кожному маршруті в тестах (`a11y.spec.ts`, етап 8) |
 
 Додаємо в проєкт: `@angular/ssr` — виключно заради prerender (`outputMode: 'static'`), рантайм-сервера немає.
 
@@ -545,7 +555,7 @@ Angular-директиви на вставленому HTML не працюют�
 | 5 | Контент uk | Презентація розкладена на 7 `.md` за таблицею з розділу 12 | ✅ |
 | 6 | Сторінка й галерея | `page`-компонент, зміст, галерея, лайтбокс | ✅ |
 | 7 | SEO і prerender | Prerender (`outputMode: static`), hreflang, canonical, sitemap, robots | ✅ (без `firebase.json` — свідомо, користувач додасть сам) |
-| 8 | Якість | Тести, axe-аудит усіх маршрутів, Lighthouse | ⬜ не почато |
+| 8 | Якість | Тести, axe-аудит усіх маршрутів, Lighthouse | ✅ (Lighthouse Performance 61 — блокер вже задокументований у §7/§15, не нова проблема) |
 | 9 | Переклади | `content/en/`, `content/de/` — після затвердження uk | ⬜ не почато |
 
 Детальний журнал по кожному етапу — розділ 0 нижче.
