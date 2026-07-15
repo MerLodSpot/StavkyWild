@@ -1,3 +1,4 @@
+@use 'app/styles/fonts';
 @use 'app/styles/tokens';
 @use 'app/styles/mixins';
 @use 'app/styles/markdown';
@@ -15,7 +16,15 @@ body {
 }
 
 body {
-  background: var(--color-paper);
+  // background-color and background-image kept separate (not the `background`
+  // shorthand) — a shorthand whose color layer is a var() didn't reliably
+  // repaint when data-theme flipped at runtime, verified in-browser.
+  background-color: var(--color-paper);
+  background-image: radial-gradient(
+    ellipse 80rem 40rem at 15% -10%,
+    color-mix(in srgb, var(--color-sage) 6%, transparent),
+    transparent
+  );
   color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: var(--font-size-base);

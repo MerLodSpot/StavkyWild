@@ -5,6 +5,7 @@ import { filter } from 'rxjs';
 import { LOCALES, LOCALE_NAMES, type Locale } from '../../core/models/locale.model';
 import { LocaleService } from '../../core/services/locale.service';
 import { ContentService } from '../../core/services/content.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -39,6 +40,46 @@ import { ContentService } from '../../core/services/content.service';
           }
         </ul>
       }
+
+      <button
+        type="button"
+        class="site-header__theme-toggle"
+        (click)="theme.cycle()"
+        [attr.aria-label]="themeLabel()"
+        [attr.title]="themeLabel()"
+      >
+        @switch (theme.mode()) {
+          @case ('light') {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M12 2.5v2.4M12 19.1v2.4M21.5 12h-2.4M4.9 12H2.5M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3 5.6 5.6"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          }
+          @case ('dark') {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.4 14.7A8.5 8.5 0 1 1 9.3 3.6a7 7 0 0 0 11.1 11.1z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          }
+          @default {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12 3.5a8.5 8.5 0 0 0 0 17V3.5z" fill="currentColor" />
+            </svg>
+          }
+        }
+        <span class="site-header__theme-toggle-text">{{ themeModeText() }}</span>
+      </button>
     </header>
   `,
   styleUrl: './header.scss',
@@ -49,8 +90,22 @@ export class Header {
   private readonly router = inject(Router);
   private readonly localeService = inject(LocaleService);
   private readonly content = inject(ContentService);
+  protected readonly theme = inject(ThemeService);
 
   readonly locale = this.localeService.current;
+
+  private static readonly THEME_MODE_TEXT: Record<string, string> = {
+    auto: 'Авто',
+    light: 'Світла',
+    dark: 'Темна',
+  };
+
+  protected readonly themeModeText = computed(() => Header.THEME_MODE_TEXT[this.theme.mode()]);
+
+  protected readonly themeLabel = computed(() => {
+    const next: Record<string, string> = { auto: 'світлу', light: 'темну', dark: 'авто (за системою)' };
+    return `Тема оформлення: ${this.themeModeText().toLowerCase()}. Натисніть, щоб увімкнути ${next[this.theme.mode()]}`;
+  });
 
   readonly navPages = computed(() => this.content.pagesFor(this.locale()).filter((p) => p.slug !== 'overview'));
 

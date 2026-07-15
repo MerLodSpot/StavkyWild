@@ -8,7 +8,7 @@
   background: transparent;
 
   &::backdrop {
-    background: color-mix(in srgb, var(--color-ink) 85%, transparent);
+    background: color-mix(in srgb, black 85%, transparent);
   }
 
   figure {
@@ -23,12 +23,17 @@
     max-height: 80vh;
     width: auto;
     height: auto;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
   }
 
+  // The backdrop is a fixed dark scrim regardless of theme (see above), so
+  // chrome sitting on it uses fixed literal colors rather than --color-ink/
+  // --color-paper — those flip in the dark theme and would go invisible or
+  // mismatched against a scrim that never changes.
   figcaption {
     margin-top: var(--space-2);
-    color: var(--color-paper);
+    color: #faf7f2;
     font-family: var(--font-ui);
     font-size: var(--font-size-sm);
     text-align: center;
@@ -40,8 +45,8 @@
 .lightbox__next {
   position: fixed;
   border: none;
-  background: color-mix(in srgb, var(--color-ink) 60%, transparent);
-  color: var(--color-paper);
+  background: color-mix(in srgb, black 60%, transparent);
+  color: #faf7f2;
   border-radius: 999px;
   width: 2.75rem;
   height: 2.75rem;

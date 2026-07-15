@@ -3,6 +3,31 @@
 // under .md-page so these rules never leak into the rest of the app.
 @use 'mixins';
 
+// Decorative icons for shortcodes, rendered as masked shapes so they pick up
+// `currentColor` and need no changes to scripts/lib/markdown-renderer.mjs.
+// `#` is written as `black` (a keyword, not hex) — Firefox requires `#` to be
+// percent-encoded in data-URIs and it's simpler to avoid it entirely.
+@mixin shortcode-icon($svg) {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  margin-inline-end: var(--space-2);
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,#{$svg}");
+  mask-image: url("data:image/svg+xml,#{$svg}");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+$icon-warning: '<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27><path fill=%27black%27 d=%27M12 2 1 21h22L12 2zm0 5 6.5 12h-13L12 7zm-1 4.5v4h2v-4h-2zm0 5.2v1.8h2v-1.8h-2z%27/></svg>';
+$icon-note: '<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27><path fill=%27black%27 d=%27M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z%27/></svg>';
+$icon-hypothesis: '<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27><path fill=%27black%27 d=%27M9 2v2h1v4.2l-5.3 9.6A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.8-2.9L14 8.2V4h1V2H9zm2 4.2h2v3.4l.5.9H10.5l.5-.9V6.2z%27/></svg>';
+
 .md-page {
   font-family: var(--font-prose);
   font-size: var(--font-size-base);
@@ -74,20 +99,27 @@
 .md-table-wrap {
   overflow-x: auto;
   margin: 0 0 var(--space-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .md-page table {
   border-collapse: collapse;
   width: 100%;
   font-size: var(--font-size-sm);
+  background: var(--color-surface-raised);
 }
 
 .md-page th,
 .md-page td {
   text-align: left;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   border-bottom: var(--border-width) solid var(--color-limestone);
   vertical-align: top;
+}
+
+.md-page tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--color-limestone) 20%, transparent);
 }
 
 .md-page th {
@@ -111,7 +143,16 @@
   border: none;
   background: none;
   cursor: pointer;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
 
   &:focus-visible {
     @include mixins.focus-ring;
@@ -121,7 +162,7 @@
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -147,10 +188,11 @@
 
 .md-hypothesis {
   border-left: 3px solid var(--color-sage);
-  background: color-mix(in srgb, var(--color-limestone) 35%, transparent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface-raised);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   padding: var(--space-4) var(--space-6);
   margin: var(--space-6) 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .md-hypothesis__header {
@@ -175,6 +217,11 @@
   font-weight: 700;
   font-size: var(--font-size-lg);
   margin: 0;
+  color: var(--color-sage);
+
+  &::before {
+    @include shortcode-icon($icon-hypothesis);
+  }
 }
 
 .md-hypothesis__probability-text {
@@ -192,22 +239,21 @@
 // ---- Callouts (warning / note) ------------------------------------------
 
 .md-callout {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-6);
   margin: var(--space-6) 0;
   border: var(--border-width) solid var(--color-limestone);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
 }
 
 .md-callout--warning {
   border-color: var(--color-clay);
-  background: color-mix(in srgb, var(--color-clay) 8%, transparent);
-}
-
-.md-callout--note {
-  background: color-mix(in srgb, var(--color-limestone) 35%, transparent);
 }
 
 .md-callout__label {
+  display: flex;
+  align-items: center;
   font-family: var(--font-ui);
   font-size: var(--font-size-sm);
   font-weight: 700;
@@ -215,10 +261,18 @@
   letter-spacing: 0.04em;
   color: var(--color-clay);
   margin: 0 0 var(--space-2);
+
+  &::before {
+    @include shortcode-icon($icon-warning);
+  }
 }
 
 .md-callout--note .md-callout__label {
   color: var(--color-sage);
+
+  &::before {
+    @include shortcode-icon($icon-note);
+  }
 }
 
 .md-callout__body > :last-child {
@@ -229,19 +283,22 @@
 
 .md-checklist {
   list-style: none;
-  padding: 0;
+  padding: var(--space-2) var(--space-6);
   margin: var(--space-6) 0;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .md-checklist__item {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-2) 0;
+  padding: var(--space-3) 0;
   border-bottom: var(--border-width) solid var(--color-limestone);
 
-  & + & {
-    margin-top: 0;
+  &:last-child {
+    border-bottom: none;
   }
 }
 
@@ -278,13 +335,17 @@
 
 .md-cross-section {
   margin: var(--space-6) 0;
+  padding: var(--space-4);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .md-cross-section__diagram {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .md-cross-section figcaption {

@@ -12,7 +12,7 @@ import { Component } from '@angular/core';
       .site-footer {
         max-width: var(--measure);
         margin: var(--space-16) auto 0;
-        padding: var(--space-6) var(--space-4);
+        padding: var(--space-8) var(--space-4) var(--space-12);
         border-top: var(--border-width) solid var(--color-limestone);
         font-family: var(--font-ui);
         font-size: var(--font-size-sm);
