@@ -18,6 +18,7 @@ export interface UiStrings {
   readonly galleryNavLabel: string;
   readonly localeSwitcherAriaLabel: string;
   readonly menuToggleAriaLabel: (open: boolean) => string;
+  readonly menuToggleLabel: string;
   readonly themeModeText: Record<ThemeMode, string>;
   readonly themeToggleAriaLabel: (mode: ThemeMode) => string;
   readonly footerTagline: string;
@@ -48,6 +49,7 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     galleryNavLabel: 'Галерея',
     localeSwitcherAriaLabel: 'Вибір мови',
     menuToggleAriaLabel: (open) => (open ? 'Закрити меню' : 'Відкрити меню'),
+    menuToggleLabel: 'Розділи',
     themeModeText: { auto: 'Авто', light: 'Світла', dark: 'Темна' },
     themeToggleAriaLabel: (mode) => {
       const next: Record<ThemeMode, string> = { auto: 'світлу', light: 'темну', dark: 'авто (за системою)' };
@@ -81,6 +83,7 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     galleryNavLabel: 'Gallery',
     localeSwitcherAriaLabel: 'Language selection',
     menuToggleAriaLabel: (open) => (open ? 'Close menu' : 'Open menu'),
+    menuToggleLabel: 'Sections',
     themeModeText: { auto: 'Auto', light: 'Light', dark: 'Dark' },
     themeToggleAriaLabel: (mode) => {
       const next: Record<ThemeMode, string> = { auto: 'light', light: 'dark', dark: 'auto (system)' };
@@ -114,6 +117,7 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     galleryNavLabel: 'Galerie',
     localeSwitcherAriaLabel: 'Sprachauswahl',
     menuToggleAriaLabel: (open) => (open ? 'Menü schließen' : 'Menü öffnen'),
+    menuToggleLabel: 'Kapitel',
     themeModeText: { auto: 'Auto', light: 'Hell', dark: 'Dunkel' },
     themeToggleAriaLabel: (mode) => {
       const next: Record<ThemeMode, string> = { auto: 'hell', light: 'dunkel', dark: 'auto (System)' };

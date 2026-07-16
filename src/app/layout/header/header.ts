@@ -37,6 +37,7 @@ import { ThemeService } from '../../core/services/theme.service';
             <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
           }
         </svg>
+        <span class="site-header__menu-toggle-text">{{ strings().menuToggleLabel }}</span>
       </button>
 
       <div class="site-header__panel" id="site-header-panel" [class.is-open]="menuOpen()">
