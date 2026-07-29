@@ -17,14 +17,14 @@ import { TableOfContents } from '../../shared/ui/table-of-contents/table-of-cont
   template: `
     @if (page(); as p) {
       <article class="md-page">
-        @if (hero(); as h) {
+        @for (h of heroList(); track h.file) {
           <figure class="page-hero">
             <img [ngSrc]="h.file" [width]="h.width" [height]="h.height" [alt]="h.alt" priority />
             <figcaption class="page-hero__title">
               <h1>{{ p.meta.title }}</h1>
             </figcaption>
           </figure>
-        } @else {
+        } @empty {
           <h1>{{ p.meta.title }}</h1>
         }
         <app-table-of-contents [headings]="p.headings" />
@@ -49,6 +49,18 @@ export class Page {
     const caption = this.content.captionFor(this.localeService.current(), heroId);
     if (!asset || !caption) return undefined;
     return { file: asset.file, width: asset.width, height: asset.height, alt: caption.alt };
+  });
+
+  // Rendered via @for (not @if), tracked by file: this component instance is
+  // reused across "/:lang/:slug" navigations, so a plain @if would patch
+  // width/height on the same <img>. NgOptimizedImage throws NG02953 for that
+  // post-init change, which aborts the change-detection pass mid-way and
+  // leaves the page showing a stale mix of old/new content until another
+  // event retriggers CD. Tracking by file forces the <img> to be torn down
+  // and recreated instead, so width/height are only ever set on creation.
+  readonly heroList = computed(() => {
+    const h = this.hero();
+    return h ? [h] : [];
   });
 
   constructor() {
