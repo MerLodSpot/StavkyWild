@@ -100,5 +100,77 @@
     "file": "/images/straight-ahead.webp",
     "width": 1280,
     "height": 960
+  },
+  "hawthorn-shrub": {
+    "id": "hawthorn-shrub",
+    "file": "/images/hawthorn-shrub.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "knautia-flower": {
+    "id": "knautia-flower",
+    "file": "/images/knautia-flower.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "dodder-vine": {
+    "id": "dodder-vine",
+    "file": "/images/dodder-vine.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "wild-pear-canopy": {
+    "id": "wild-pear-canopy",
+    "file": "/images/wild-pear-canopy.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "thyme-flowers": {
+    "id": "thyme-flowers",
+    "file": "/images/thyme-flowers.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "ditch-overgrown": {
+    "id": "ditch-overgrown",
+    "file": "/images/ditch-overgrown.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "path-limestone-gravel": {
+    "id": "path-limestone-gravel",
+    "file": "/images/path-limestone-gravel.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "soil-dump-mound": {
+    "id": "soil-dump-mound",
+    "file": "/images/soil-dump-mound.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "tires-overview": {
+    "id": "tires-overview",
+    "file": "/images/tires-overview.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "litter-bucket": {
+    "id": "litter-bucket",
+    "file": "/images/litter-bucket.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "litter-snack-bag": {
+    "id": "litter-snack-bag",
+    "file": "/images/litter-snack-bag.jpg",
+    "width": 960,
+    "height": 1280
+  },
+  "path-fork-lake": {
+    "id": "path-fork-lake",
+    "file": "/images/path-fork-lake.jpg",
+    "width": 1280,
+    "height": 960
   }
 }

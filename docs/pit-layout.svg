@@ -1,0 +1,170 @@
+<svg viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Схема схилу: груша вгорі, камінь і яма з шинами посередині, рів нижче, межа з полями внизу">
+  <style>
+    :root {
+      --sage: #4A5D45; --sage-soft: #6C8267; --clay: #8C5A3B; --on-clay: #fff;
+      --pit-line: #3E6B7A; --field: #C9A24B; --field-line: #9C7A34; --muted: #5C5852; --ink: #1C1A17;
+      --rock-fill: #D7D0BF; --rock-shade: #9C9280; --rock-moss: #6E7A55;
+      --tire-fill: #211D19; --tire-tread: #6B6259;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sage: #8FB37E; --sage-soft: #5E7355; --clay: #D9945F; --on-clay: #1B1F1A;
+        --pit-line: #7FB8C9; --field: #B08F3E; --field-line: #E7C57A; --muted: #A39D91; --ink: #EDEAE2;
+      }
+    }
+    svg { background: #FAF7F2; }
+    @media (prefers-color-scheme: dark) { svg { background: #1B1F1A; } }
+    .stop-hill-a { stop-color: var(--sage); stop-opacity: 0.32; }
+    .stop-hill-b { stop-color: var(--sage); stop-opacity: 0.62; }
+    .fill-hill { fill: url(#hillGrad); }
+    .fill-field { fill: var(--field); }
+    .stroke-field-line { stroke: var(--field-line); }
+    .fill-limestone { fill: var(--rock-fill); }
+    .stroke-limestone-line { stroke: var(--rock-shade); }
+    .fill-moss { fill: var(--rock-moss); }
+    .stop-pit-a { stop-color: var(--tire-fill); stop-opacity: 0.5; }
+    .stop-pit-b { stop-color: var(--tire-fill); stop-opacity: 0; }
+    .fill-pit { fill: url(#pitGrad); }
+    .stroke-pit-line { stroke: var(--pit-line); }
+    .fill-canopy { fill: var(--sage); }
+    .fill-canopy-dark { fill: var(--sage-soft); }
+    .stroke-trunk { stroke: var(--clay); }
+    .fill-tire { fill: var(--tire-fill); }
+    .fill-tire-inner { fill: var(--tire-tread); }
+    .stroke-bramble { stroke: var(--sage-soft); }
+    .fill-label-tag { fill: var(--clay); }
+    .fill-label-text { fill: var(--on-clay); }
+    .stroke-leader { stroke: var(--clay); }
+    .fill-muted-text { fill: var(--muted); }
+    .fill-ink-text { fill: var(--ink); }
+    .stroke-uncertain { stroke: var(--muted); }
+    text { font-family: var(--font-body); }
+  </style>
+  <defs>
+    <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="stop-hill-a"/>
+      <stop offset="100%" class="stop-hill-b"/>
+    </linearGradient>
+    <radialGradient id="pitGrad" cx="45%" cy="42%" r="65%">
+      <stop offset="0%" class="stop-pit-a"/>
+      <stop offset="100%" class="stop-pit-b"/>
+    </radialGradient>
+    <g id="bramble">
+      <path d="M0,0 q4,-7 9,-3 q3,3 -1,7" fill="none" class="stroke-bramble" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-4,3 q6,-5 10,1" fill="none" class="stroke-bramble" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M2,-4 q-6,4 -2,9" fill="none" class="stroke-bramble" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g id="tire">
+      <ellipse cx="0" cy="0" rx="16" ry="8.5" class="fill-tire"/>
+      <ellipse cx="0" cy="0" rx="8" ry="4" class="fill-tire-inner" opacity="0.55"/>
+    </g>
+  </defs>
+
+  <!-- hillside (wild zone) -->
+  <path class="fill-hill" d="M300,68 C232,150 150,258 96,418 C64,500 54,545 54,580 L946,580 C946,545 936,500 904,418 C850,258 768,150 700,68 C640,48 360,48 300,68 Z"/>
+
+  <!-- field band beyond the wild zone -->
+  <path class="fill-field" stroke-width="2" d="M22,596 L92,578 162,600 232,582 302,604 372,585 442,602 512,580 582,598 652,583 722,600 792,585 862,602 932,584 982,596 L982,704 L22,704 Z"/>
+  <g class="stroke-field-line" stroke-width="1.4" opacity="0.55">
+    <line x1="60" y1="630" x2="200" y2="612"/>
+    <line x1="150" y1="655" x2="300" y2="636"/>
+    <line x1="260" y1="678" x2="420" y2="658"/>
+    <line x1="420" y1="640" x2="580" y2="618"/>
+    <line x1="520" y1="672" x2="690" y2="650"/>
+    <line x1="680" y1="630" x2="840" y2="610"/>
+    <line x1="760" y1="668" x2="920" y2="646"/>
+  </g>
+
+  <!-- bramble belt around pit + ditch -->
+  <g opacity="0.75">
+    <use href="#bramble" x="330" y="270" transform="rotate(-10 330 270)"/>
+    <use href="#bramble" x="360" y="310" transform="rotate(15 360 310) scale(1.2)"/>
+    <use href="#bramble" x="345" y="360" transform="rotate(-25 345 360)"/>
+    <use href="#bramble" x="380" y="410" transform="rotate(8 380 410) scale(1.3)"/>
+    <use href="#bramble" x="400" y="470" transform="rotate(-15 400 470)"/>
+    <use href="#bramble" x="420" y="520" transform="rotate(20 420 520) scale(1.15)"/>
+    <use href="#bramble" x="680" y="260" transform="rotate(12 680 260)"/>
+    <use href="#bramble" x="700" y="320" transform="rotate(-18 700 320) scale(1.2)"/>
+    <use href="#bramble" x="660" y="380" transform="rotate(6 660 380)"/>
+    <use href="#bramble" x="560" y="440" transform="rotate(-8 560 440) scale(1.1)"/>
+    <use href="#bramble" x="520" y="500" transform="rotate(18 520 500)"/>
+    <use href="#bramble" x="480" y="230" transform="rotate(-12 480 230) scale(1.1)"/>
+  </g>
+
+  <!-- ditch (рів), trailing down-left from the pit -->
+  <path class="fill-pit stroke-pit-line" stroke-width="2.5" stroke-dasharray="7 5" opacity="0.9"
+        d="M478,388 C452,428 438,468 442,508 C444,536 452,552 462,564 L508,558 C502,528 500,488 496,448 C494,420 488,402 478,388 Z"/>
+  <path fill="none" class="stroke-leader" stroke-width="1.4" stroke-dasharray="2 5" opacity="0.7"
+        d="M470,400 C458,430 450,465 458,495 C462,515 470,535 478,555"/>
+
+  <!-- pit (яма) -->
+  <ellipse class="fill-pit stroke-pit-line" stroke-width="2.5" stroke-dasharray="7 5" cx="520" cy="300" rx="150" ry="95"/>
+
+  <!-- second, smaller rock on the far rim of the pit -->
+  <polygon class="fill-limestone stroke-limestone-line" stroke-width="1.5" points="612,300 626,272 648,270 658,288 652,312 630,320"/>
+
+  <!-- tires scattered in the pit -->
+  <use href="#tire" x="475" y="322" transform="rotate(18 475 322)"/>
+  <use href="#tire" x="518" y="345" transform="rotate(-12 518 345) scale(0.9)"/>
+  <use href="#tire" x="565" y="322" transform="rotate(30 565 322) scale(0.85)"/>
+  <use href="#tire" x="598" y="295" transform="rotate(-20 598 295) scale(0.8)"/>
+  <use href="#tire" x="540" y="288" transform="rotate(5 540 288) scale(0.8)"/>
+
+  <!-- big boulder (камінь), upper part of the pit -->
+  <polygon class="fill-limestone stroke-limestone-line" stroke-width="2" points="428,258 438,214 462,204 480,216 480,252 462,270 438,268"/>
+  <circle cx="448" cy="230" r="3" class="fill-moss" opacity="0.75"/>
+  <circle cx="462" cy="248" r="2.5" class="fill-moss" opacity="0.75"/>
+
+  <!-- груша (wild pear), crest of the slope -->
+  <g transform="translate(500,95)">
+    <line x1="0" y1="18" x2="0" y2="50" class="stroke-trunk" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-16" cy="0" r="26" class="fill-canopy-dark"/>
+    <circle cx="15" cy="-3" r="28" class="fill-canopy"/>
+    <circle cx="0" cy="-20" r="24" class="fill-canopy"/>
+  </g>
+
+  <!-- second, unconfirmed груша out in the meadow -->
+  <g transform="translate(830,608)" opacity="0.8">
+    <line x1="0" y1="14" x2="0" y2="38" class="stroke-uncertain" stroke-width="4" stroke-dasharray="2 3" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="20" fill="none" class="stroke-uncertain" stroke-width="2" stroke-dasharray="3 4"/>
+    <circle cx="24" cy="-6" r="13" fill="#FFFDF9" class="stroke-leader" stroke-width="1.6"/>
+    <text x="24" y="-1" text-anchor="middle" font-weight="700" font-size="16" class="fill-ink-text">?</text>
+  </g>
+  <path fill="none" class="stroke-leader" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.55"
+        d="M516,120 C650,190 760,420 815,590"/>
+
+  <!-- labels -->
+  <g font-size="15" font-weight="700" letter-spacing="0.02em">
+    <g transform="translate(560,88)">
+      <rect x="0" y="-14" width="86" height="24" rx="5" class="fill-label-tag"/>
+      <text x="43" y="3" text-anchor="middle" class="fill-label-text">ГРУША</text>
+    </g>
+    <g transform="translate(330,196)">
+      <rect x="0" y="-14" width="94" height="24" rx="5" class="fill-label-tag"/>
+      <text x="47" y="3" text-anchor="middle" class="fill-label-text">КАМІНЬ</text>
+    </g>
+    <g transform="translate(614,352)">
+      <rect x="0" y="-14" width="72" height="24" rx="5" class="fill-label-tag"/>
+      <text x="36" y="3" text-anchor="middle" class="fill-label-text">ЯМА</text>
+    </g>
+    <g transform="translate(330,470)">
+      <rect x="0" y="-14" width="66" height="24" rx="5" class="fill-label-tag"/>
+      <text x="33" y="3" text-anchor="middle" class="fill-label-text">РІВ</text>
+    </g>
+    <g transform="translate(840,536)">
+      <rect x="0" y="-14" width="70" height="24" rx="5" class="fill-label-tag" opacity="0.92"/>
+      <text x="35" y="3" text-anchor="middle" class="fill-label-text">ПОЛЯ</text>
+    </g>
+  </g>
+
+  <text x="502" y="270" text-anchor="middle" font-size="11" letter-spacing="0.04em" class="fill-muted-text">шини серед заростей</text>
+
+  <!-- orientation note -->
+  <g font-size="12" class="fill-muted-text">
+    <text x="70" y="90">↑ вгору схилом (груша)</text>
+    <text x="70" y="106">↓ до полів</text>
+  </g>
+  <text x="930" y="700" text-anchor="end" font-size="11" letter-spacing="0.05em" class="fill-muted-text">умовна схема · не топооснова · 2026-07-29</text>
+</svg>
