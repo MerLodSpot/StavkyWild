@@ -124,7 +124,7 @@ npx ng build                # production-збірка + prerender ("Prerendered 
 
 ### Що реально зроблено, по етапах
 
-- **Етап 1 (медіа):** 12 фото перейменовано й лежать у `public/images/`, реєстр [photos.registry.json](../src/app/core/content/photos.registry.json) з реальними розмірами в пікселях. Оригінали — в `docs/`.
+- **Етап 1 (медіа):** 12 фото перейменовано й лежать у `public/images/`, реєстр [photos.registry.json](../src/app/core/content/photos.registry.json) з реальними розмірами в пікселях. Оригінали — в `archive/docs-originals/` (перенесено з `docs/` 2026-07-30, вже дублюються стиснутими версіями в `public/images/`, у `docs/` більше не потрібні).
 - **Етап 2 (конвеєр контенту):** [scripts/lib/content-pipeline.mjs](../scripts/lib/content-pipeline.mjs) + [markdown-renderer.mjs](../scripts/lib/markdown-renderer.mjs). Markdown → HTML на збірці, 6 шорткодів, валідація (frontmatter, alt-текст, заголовки, невідомі шорткоди, дублі фото). `npm run content:build` / `npm run content:watch`.
 - **Етап 3 (фундамент):** моделі в `core/models/`, дизайн-токени в `src/app/styles/_tokens.scss` (кольори перевірені на WCAG AA-контраст, коефіцієнти в коментарях), `_markdown.scss` для згенерованого HTML.
 - **Етап 4 (роутинг, i18n, layout):** `LocaleService`, `ContentService`, guard'и (`localeMatch`/`localeSlugMatch`), резолвери, `app.routes.ts`. Header з навігацією й перемикачем мов, footer, skip-link.
