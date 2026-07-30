@@ -5,12 +5,14 @@ slug: overview
 order: 1
 hero: panorama
 published: true
-updated: 2026-07-15
+updated: 2026-07-29
 ---
 
 Ein paar hundert Meter von der nächsten Wohnbebauung entfernt liegt ein kleines Naturgebiet, das die Einheimischen **Stavky** ("Teiche") nennen — der Name ist sofort wiedererkennbar und verweist eindeutig auf genau diesen Ort. Die weitere Umgebung wird von Einheimischen "die Philippinen" genannt (ein lokaler Spitzname, nicht das Land), und Stavky ist der Name nur des kleinen Gebiets darin.
 
 ![Ein Weg, der direkt zum Gelände Stavky führt, beidseitig Bäume und Sträucher](straight-ahead)
+
+![Weggabelung: links führt der Weg zum See, geradeaus weiter ins Herz von Stavky](path-fork-lake "Gabelung beim Eingang")
 
 Auf den ersten Blick wirkt es wie eine gewöhnliche Wiese neben einem künstlichen Teich, doch bei genauerem Hinsehen kommen hier gleich mehrere Dinge zusammen:
 
@@ -50,7 +52,7 @@ Dieser abrupte Übergang von trocken zu feucht auf kurzer Distanz ist vermutlich
 
 Nach der Satellitenmessung umfasst das Gelände etwa 4,49 ha. Wie auf dem Bild zu sehen ist, ist es von allen Seiten dicht von Ackerland umgeben — es handelt sich also tatsächlich um eine isolierte Insel wilder Natur, nicht um einen Teil einer größeren Fläche.
 
-Alle bisher vorhandenen Fotos des Geländes wurden im Juni 2026 aufgenommen.
+Die Fotos vom Gelände wurden im Juni und Juli 2026 aufgenommen.
 
 ## Karte der Funde
 

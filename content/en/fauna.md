@@ -5,7 +5,7 @@ slug: fauna
 order: 4
 hero: snail-shells
 published: true
-updated: 2026-07-15
+updated: 2026-07-29
 ---
 
 ![A dense cluster of small white, empty land-snail shells right in the soil near thyme roots](snail-shells)
@@ -38,6 +38,6 @@ These four explanations aren't mutually exclusive — most likely, several of th
 
 A white shell heats up less in the sun — an advantage for animals living in open, dry places (dry meadows, steppe patches, slopes). This is another indirect sign of that kind of habitat.
 
-::: note
-Burlap sacking left on the site doesn't attract snails by itself; what attracts them is steady moisture, cool shelter, and lush plants.
-:::
+## Other observations
+
+A hare was also spotted on the site — it ran off too fast to photograph. There's no picture, but the fact itself is worth recording: it's the first direct evidence of mammals, not just snails, on this site.

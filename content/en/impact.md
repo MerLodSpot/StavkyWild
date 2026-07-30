@@ -5,7 +5,7 @@ slug: impact
 order: 6
 hero: litter-household
 published: true
-updated: 2026-07-15
+updated: 2026-07-29
 ---
 
 Contrary to the initial impression of an "almost untouched corner," the site has suffered noticeable harm from people in recent years. Below are the recorded signs of that impact.
@@ -15,6 +15,8 @@ Contrary to the initial impression of an "almost untouched corner," the site has
 ::: gallery
 ![Construction litter — cardboard and boards among the grass](litter-construction)
 ![A pile of household litter in a flowering meadow](litter-household)
+![A bag of chips and a crumpled plastic bag among blackberry bushes](litter-snack-bag)
+![A plastic bucket wedged in the fork of a tree trunk](litter-bucket)
 :::
 
 People who visit the site regularly leave litter behind — from household waste (bags, bottles) to construction debris (cardboard, boards, scrap). Litter piles occur at several different spots, so this isn't a one-off incident but a systemic problem.
@@ -23,9 +25,13 @@ People who visit the site regularly leave litter behind — from household waste
 
 ![The "crack" pit with the rock outcrop: car tires dumped among the vegetation on its floor](tires-in-pit)
 
-Over the years, tires have been thrown into the hollow where the light-colored rock is exposed. This is both littering and additional human pressure on a natural rock outcrop.
+![View down into the pit from above: at least five car tires visible among the vegetation](tires-overview "View from the edge of the pit")
+
+Over the years, tires have been thrown into the hollow where the light-colored rock is exposed. This is both littering and additional human pressure on a natural rock outcrop. The photo from above shows there are more tires in the pit than visible from one angle at ground level.
 
 ## Soil piled onto the slope during pond construction
+
+![A pile of dumped soil and construction rubble breaking through the meadow vegetation on the slope](soil-dump-mound "Mound on the slope")
 
 When the artificial pond was built, the excavated soil was simply dumped onto the adjacent slope. This destroyed part of the thyme and other vegetation exactly where the driest, best-drained ground used to be — the spot most valuable in terms of this rare micro-habitat.
 

@@ -5,7 +5,7 @@ slug: geology
 order: 2
 hero: pit-outcrop
 published: true
-updated: 2026-07-15
+updated: 2026-07-29
 ---
 
 This is the most debatable part of these observations — there's no definitive answer yet (that would take lab analysis), so the hypotheses below are listed by likelihood.
@@ -15,6 +15,10 @@ This is the most debatable part of these observations — there's no definitive 
 ![A sample of white rock found near thyme roots](limestone-sample "Similar rock also occurs in the pit")
 
 Features of the sample: light-colored, porous, with small cavities, matte, crumbly.
+
+![Small fragments of the light-colored rock right in the dirt path near the site's entrance, far from the pit](path-limestone-gravel "Site entrance")
+
+The same kind of small fragments turn up not only in the pit but also in the dirt path right at the site's entrance — meaning the rock doesn't surface at just one isolated spot, but more broadly, under the whole site.
 
 ::: hypothesis likelihood="70" title="Porous limestone"
 The most likely option given the porosity and matte texture.
@@ -59,3 +63,9 @@ A stream may once have flowed here and later dried up, leaving a depression wher
 ::: note
 It was previously observed that the pit has grown smaller and shallower over time. There's an additional explanation for this: in recent years, rock has been extensively removed from the pit for construction purposes. So the shrinking of the hollow is likely not just a natural process, but also a result of people directly removing the rock.
 :::
+
+## The ditch that continues the pit
+
+![A densely overgrown ditch running on from the "crack" pit along the same slope](ditch-overgrown "Continuation of the pit")
+
+The "crack" pit doesn't end abruptly: along that same slope, it turns into a narrower, densely overgrown ditch. The rock surfaces right at the point where the pit turns into the ditch, and a wild pear grows further up the slope. This looks like one elongated depression rather than a separate, isolated pit — an additional argument in favor of water erosion along a natural drainage line, rather than an artificial excavation.

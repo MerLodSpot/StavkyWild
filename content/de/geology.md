@@ -5,7 +5,7 @@ slug: geology
 order: 2
 hero: pit-outcrop
 published: true
-updated: 2026-07-15
+updated: 2026-07-29
 ---
 
 Dies ist der umstrittenste Teil der Beobachtungen — eine eindeutige Antwort (Laboranalyse) gibt es noch nicht, unten sind die Hypothesen nach Wahrscheinlichkeit geordnet.
@@ -15,6 +15,10 @@ Dies ist der umstrittenste Teil der Beobachtungen — eine eindeutige Antwort (L
 ![Eine Probe weißen Gesteins, gefunden bei den Wurzeln des Thymians](limestone-sample "Ähnliches Gestein kommt auch in der Grube vor")
 
 Merkmale der Probe: hell, porös, mit kleinen Hohlräumen, matt, bröckelig.
+
+![Kleine Bruchstücke des hellen Gesteins direkt im Trampelpfad am Eingang des Geländes, weit entfernt von der Grube](path-limestone-gravel "Eingang zum Gelände")
+
+Dieselben kleinen Bruchstücke kommen nicht nur in der Grube vor, sondern auch im Trampelpfad direkt am Eingang des Geländes — das Gestein tritt also nicht nur an einer isolierten Stelle zutage, sondern großflächiger, unter dem gesamten Gelände.
 
 ::: hypothesis likelihood="70" title="Poröser Kalkstein"
 Die wahrscheinlichste Variante angesichts der Porosität und der matten Oberfläche.
@@ -59,3 +63,9 @@ Hier könnte einst ein Bach geflossen sein, der später austrocknete, wobei in d
 ::: note
 Es wurde bereits beobachtet, dass die Grube mit der Zeit kleiner und flacher geworden ist. Dafür gibt es eine zusätzliche Erklärung: In den letzten Jahren wurde massenhaft Gestein aus der Grube für Bauzwecke entnommen. Die Verkleinerung der Mulde ist also wahrscheinlich nicht nur ein natürlicher Prozess, sondern auch eine Folge der direkten Entnahme von Gestein durch Menschen.
 :::
+
+## Der Graben, der die Grube fortsetzt
+
+![Ein dicht bewachsener Graben, der sich von der „Riss“-Grube aus entlang desselben Hangs fortsetzt](ditch-overgrown "Fortsetzung der Grube")
+
+Die „Riss“-Grube endet nicht abrupt: Entlang desselben Hangs geht sie in einen schmaleren, dicht bewachsenen Graben über. Das Gestein tritt genau an der Stelle zutage, an der die Grube in den Graben übergeht, und weiter oben am Hang wächst eine Wildbirne. Das wirkt wie eine einzige, langgezogene Vertiefung und nicht wie eine isolierte Einzelgrube — ein weiteres Argument für die Wassererosion entlang einer natürlichen Abflusslinie statt für eine künstlich ausgehobene Grube.

@@ -5,7 +5,7 @@ slug: fauna
 order: 4
 hero: snail-shells
 published: true
-updated: 2026-07-15
+updated: 2026-07-29
 ---
 
 ![Eine dichte Ansammlung kleiner weißer, leerer Landschneckenhäuser direkt im Boden bei den Thymianwurzeln](snail-shells)
@@ -38,6 +38,6 @@ Diese vier Erklärungen schließen sich nicht gegenseitig aus — höchstwahrsch
 
 Ein weißes Schneckenhaus erwärmt sich in der Sonne weniger stark — ein Vorteil für Bewohner offener, trockener Standorte (trockene Wiesen, Steppenflächen, Hänge). Das ist ein weiteres indirektes Zeichen für ein entsprechendes Biotop.
 
-::: note
-Lose herumliegendes Sackleinen auf dem Gelände zieht Schnecken nicht von sich aus an; angezogen werden sie durch beständige Feuchtigkeit, kühlen Unterschlupf und saftige Pflanzen.
-:::
+## Weitere Beobachtungen
+
+Auf dem Gelände wurde außerdem ein Hase gesichtet — er lief zu schnell davon, um fotografiert zu werden. Ein Foto gibt es nicht, aber die Tatsache selbst ist es wert, festgehalten zu werden: Es ist der erste direkte Nachweis von Säugetieren, nicht nur von Schnecken, auf diesem Gelände.
